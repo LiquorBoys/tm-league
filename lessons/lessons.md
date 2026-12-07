@@ -51,6 +51,7 @@ lines; if it grows, merge. Card-specific detail stays in the log.
 - **Judge cards as engine parts**: how many live subgoals they feed beats face value. Play decaying value early.
 - **On-engine only**: chase a target only if our engine reaches it anyway; otherwise price the detour honestly.
 - **Let strong cards steer the plan**; min requirements open later, max requirements expire.
+- **M€ production first, even for plant corps**: plant/greenery preludes with M€ production ≤ +5 by gen 3 lost the late card dump twice (2026-11-22 Splice 4th, 2026-12-06 Polder 4th at +13 vs +40). Take M€-production cards in gens 1-4.
 - **Diversify VP**: every engine needs a VP outlet. Zero board VP is not survivable in 4-5P (see checklist 2).
 - **Pair every capacity with its fuel** (fleets, converters, actions need a cheap payment source).
 

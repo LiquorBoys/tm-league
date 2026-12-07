@@ -461,3 +461,18 @@ Data: VP by gen us 20,27,27,36,37,44,50,62 vs blue 23,25,34,40,41,48,55,65. Step
 - Dead buys: Air-Scrapping Expedition bought after Venus maxed (still playable for its 3 floaters on a Venus card = +1 VP in the last gen; check the side effect before calling a card dead), Colonizer Training Camp (O2 <= 5 missed), Livestock/Capital/Physics Complex held for gens.
 - Last 2 gens worked well: Lava Flows (2 TR), Plantation, both final O2 steps taken by us (greenery + SP), Cloud Tourism floaters 4 -> ~23 via Titan trade, Floater Technology, Titan Shuttles, Floater Prototypes, Air-Scrapping Expedition: ~6 VP from one card. Floater VP accumulators are a real sink for every floater source.
 - Tooling: `waitturn` returns immediately in drafts (optional change-selection prompt) -> a small poll script on `pending` that ignores "can change your selection" worked. Autopilot `pay` step errored on a steel payment prompt ("Not a valid OrOptionsResponse"); the card still got played. `pass` refuses while card actions remain; Water Import with oceans full needs `pass --force`.
+## 2026-12-06 game (4P vs humans, Venus/Colonies/Prelude, draft; PolderTECH Dutch + Biosphere Support/Colony Trade Hub): 4th with 70 VP (82 / 81 / 80 ahead)
+- Ended gen 9, as forecast (range 8-10). VP mix: TR 31 (rivals 44/39/26), awards 10 (we funded Urbanist in gen 6 and Contractor in gen 9 and won both), greenery 5, city 9, cards 15 (rivals 22/27/38), milestones 0 (rivals took all three by about gen 4).
+- The cause was the economy. At gen 9 our M€ production was +13; the rivals had +40, +15 and +17. Yellow (Teractor, earth tags) had 99 M€ in the last gen. Biosphere Support (-1 M€ production) and Polder's plant focus left little cash for cards, so card VP stayed low. Same pattern as 2026-11-22 (Splice): plant preludes without an M€ engine lose the late card dump.
+- What worked:
+  - Both awards were funded on a structural lead (Contractor: building tags 12 vs 10; Urbanist: cities) and held (+10 VP).
+  - The last-gen Miranda trade put 3 animals on Penguins: 3 VP for 9 M€.
+  - Penguins action every gen; final greenery at a gap between two of our cities.
+- Mistakes:
+  - Magnetic Shield was drafted in gen 7 but not bought, so it was lost. A card drafted to use must be in the buy list.
+  - Aquifer Pumping lost its value once oceans were maxed in gen 8; ocean outlets expire early in 4P.
+  - The Space Port play was locked in by an autopilot that couldn't be stopped, when funding Contractor that turn was the plan. Finalize the tree before launching it.
+  - Rotator Impacts was used only a few times.
+- Tooling notes:
+  - Launching autopilot with `&` inside a background command still ran the tree, but its output file stayed empty. Run it directly as the background command instead.
+  - The final greenery prompt takes `greenery <space>`, not `space`.
