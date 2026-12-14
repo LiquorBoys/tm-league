@@ -48,6 +48,7 @@ lines; if it grows, merge. Card-specific detail stays in the log.
   with no matching card is worth 0. Standard projects take only M€.
 
 ## 3. Engine & subgoals
+- **Card VP needs an accumulator by gen 5 in 4-5P.** Rivals won with VP-per-resource cards (animals, microbes, floaters, Jovian) running 5+ gens (2026-12-13 Poseidon game: our cards 17 VP vs 38-44 for every rival, 5th place). From gen 3, draft and play one accumulator plus a way to feed it. Don't hoard requirement-gated cards whose global parameter is not moving (O2 sat at 2-4% until gen 9): each one is a 3 M€ buy that becomes a discard.
 - **Judge cards as engine parts**: how many live subgoals they feed beats face value. Play decaying value early.
 - **On-engine only**: chase a target only if our engine reaches it anyway; otherwise price the detour honestly.
 - **Let strong cards steer the plan**; min requirements open later, max requirements expire.

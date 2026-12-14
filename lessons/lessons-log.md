@@ -487,3 +487,17 @@ Data: VP by gen us 20,27,27,36,37,44,50,62 vs blue 23,25,34,40,41,48,55,65. Step
 - Ending came a gen early again: at gen 9 start the clock said "earliest 9, likely 10"; rivals had 60-76 M€ each and closed 11 steps with SPs. When rivals hold that much cash and few steps remain, treat "earliest" as the forecast and spend every M€ that gen (we passed gen 9 with 6 M€ but 5 playable cards in hand: Tundra Farming 2 VP, Imported Hydrogen TR, Venus Soils, Urbanized Area, Quantum Extractor, never played).
 - Good: CrediCor rebate + Advertising on 20+ cost cards; Special Design to play Methane From Titan at O2 1%; Ceres trade gen 1 paying two building cards with steel.
 - Tooling: `waitturn` returns at once during drafts; a poll loop on `pending` skipping "change your selection" worked again.
+
+## 2026-12-13 game (5P vs humans, Venus+Colonies+Prelude, draft; Opus seat, Poseidon + Corporate Archives/Aquifer Turbines): 5th with 71 VP (103 / 90 / 85 / 83)
+- Ended in gen 10. The plan forecast gen 8 and was never rewritten; the live `clock` said 10-12 at gen 7 and 9-10 at gen 9.
+- VP mix: TR 34 (rivals 32-38, so TR was not the gap), cards 17 vs 38-44 for every rival, awards 7, greenery 5, city 8.
+- The cause was card VP. Each rival had one or two VP-per-resource accumulators running from the midgame: Jovian Lanterns 19, Venusian Animals 13, Pets 14, Extremophiles 17, Vermin 10, Physics Complex 6. Our only accumulators were Venusian Insects (9 microbes, 4 VP) and Sub-zero Salt Fish (played gen 8, 2 VP).
+- The economy was fine (+29 to +36 M€ by gen 8-10), but the cash went into small 1-VP cards in the last 3 gens instead of an engine started in gens 3-5.
+- Hand bloat: 5-6 requirement-gated animal cards sat in hand from gen 2 to gen 8-9 (Small Animals O2 6, Herbivores O2 8, Zeppelins O2 5, Sub-zero Salt Fish temp -6). Most were discarded to Pluto owner bonuses or Mars University and never played. O2 stayed at 2-4% until gen 9 in this game, so oxygen-gated cards bought early were dead.
+- Poseidon got only 2 colonies of our own, and the trade fleet was idle in most gens: energy production was +1, and trading with M€ was never budgeted. In gen 9 the seat passed with 4 energy and the fleet unused.
+- Awards: we funded Landlord (gen 5) and held it (5 VP). Incorporator flipped to black, who funded it; black's corp (Teractor, earth discount) fed that metric. Biologist was never funded because all 3 slots filled by gen 9.
+- Good: the last-gen science chain (Mars University -> Research Outpost -> Interstellar Colony Ship at 5 science = 4 VP), plus Ganymede Colony to unlock Omnicourt (+2 TR). Mangrove/greenery placement next to two of our cities.
+- Tooling:
+  - Pluto owner-bonus discards (rivals trading Pluto) stop autopilot with UNKNOWN PROMPT; answer with `pick "<card>"`.
+  - The "select player" prompt (decrease any plant production) needs `send '{"type":"player","player":"<color>"}'`, not `pick`.
+  - The draft poll script must also skip the lowercase "no pending input (waiting for others)" message.
