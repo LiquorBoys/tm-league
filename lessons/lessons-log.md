@@ -509,3 +509,15 @@ Data: VP by gen us 20,27,27,36,37,44,50,62 vs blue 23,25,34,40,41,48,55,65. Step
 - Bad: under-bought cards. Gens 2-5 we bought 2, 2, 0, 3 cards and ended with 7 card VP. We skipped Livestock (O2 9) at gen 4 because O2 sat at 2%; O2 then went 2 -> 14 in gens 5-7 and the card would have run 2-3 gens. In 5P, O2 can jump fast once greeneries start; recheck the "parameter not moving" rule against the clock.
 - Unused: trade fleet all game (two fleets after Sky Docks; no colony track ever beat the 9 M€ fee with only 2-3 colonies in play), Underground Detonations never activated, Space Port Colony bought and never played (27 M€ for ~1 VP with 3 colonies in play).
 - Tooling: `waitturn` still returns at once during the draft; the pending-poll loop skipping "change your selection" worked. Autopilot rule for a card action with a follow-up (Floating Refinery) stops with FOLLOW-UP; answer `or 0` by hand.
+
+## 2026-12-20 game, second table (5P vs humans, Venus+Colonies+Prelude, draft; Opus seat, Celestic + Double Down/Metals Company): 4th with ~55 VP (black 90, green ~77, blue 69, yellow 54). Ended gen 8. The plan said 8, then gen 3 moved it to 6-7.
+- VP mix: TR 27 (lowest at the table; rivals 29-40), awards 2 (Excentric 2nd), milestones 0, board 0 (no city or greenery all game), cards ~26.
+- Winner: black (Teractor), 56 card VP from a 15-19 card hand dumped in the last gens. Card VP was the gap for the fourth game in a row.
+- Excentric was funded by us in gen 4 with a 17-4 lead and LOST in the final gen, 37-39 to black. Black's animal and microbe accumulators went from 1 to 39 in gens 6-8 while we watched the lead shrink: 9, then 2, then -2.
+  - Rule: a resource-count award is never "safe" against a rival who has VP-per-resource accumulators. Re-check that rival's last-gen swing every gen.
+  - Keep M€ for last-gen defence; Forced Precipitation sat in hand while we ended at 3 M€.
+- Lost the Hoverlord race to blue (Aphrodite floaters); all 3 milestones were gone by gen 4.
+- Board: 0 tiles all game. The "first city by gen 3-4" commitment was written into the plan and never executed, because steel had no building sink; Electro Catapult converted the steel instead. Again 0 board VP.
+- Good: Venus Allies, L1 Trade Terminal (+3 resources) and Vesta Shipyard in the last gen. Space Port Colony with a Triton colony (+3 Ti) paid for the space cards. Luna Governor at 0 M€.
+- Bad: trade fleet unused all game, two fleets at the end, again. Orbital Cleanup bought with 0 science tags: its action is dead, though the 2 VP for 11 M€ was fine. Heat ended at 9 with no sink after temperature maxed (Directed Heat Usage passed in the draft).
+- Tooling: Pluto owner-bonus discards stop autopilot repeatedly (about 6 times this game), answered with `pick`. Autopilot "NEEDS DECISION" can appear on a fresh turn even with unrun rules; finish those turns by hand.
