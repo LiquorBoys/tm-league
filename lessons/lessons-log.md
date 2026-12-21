@@ -501,3 +501,11 @@ Data: VP by gen us 20,27,27,36,37,44,50,62 vs blue 23,25,34,40,41,48,55,65. Step
   - Pluto owner-bonus discards (rivals trading Pluto) stop autopilot with UNKNOWN PROMPT; answer with `pick "<card>"`.
   - The "select player" prompt (decrease any plant production) needs `send '{"type":"player","player":"<color>"}'`, not `pick`.
   - The draft poll script must also skip the lowercase "no pending input (waiting for others)" message.
+
+## 2026-12-20 game (5P vs humans, Colonies+Prelude, draft; Opus seat, Nirgal Enterprises + Allied Bank/Established Methods): 5th with 64 VP (black 79, yellow 77, blue 73, green 69). Ended gen 8 as forecast.
+- VP mix: TR 30, milestones 5 (Gambler), awards 5 (Cultivator 1st), greenery 8, city 9, cards 7. Winner black (Saturn Systems): 48 card VP, 0 board VP; yellow 26 card VP. Card VP was the whole gap, a third game in a row.
+- Good: Nirgal's free funding. Blue (Vitor) funded the first award on turn 1, so we funded the other two on our first turn, locking Gambler (only 1 other player could still reach 2 fundings and no slots were left): 5 VP for 0 M€. Conscription + 4 steel made Domed Crater (city, 1 VP, +3 M€ prod) cost 5 M€.
+- Bad: we funded Benefactor (TR) while 4th on TR, and Teractor (green) won it with 44 TR. Picking a generic metric just to reach 2 fundings handed a rival 5 VP; pick the second award by our structural lead even when funding is free.
+- Bad: under-bought cards. Gens 2-5 we bought 2, 2, 0, 3 cards and ended with 7 card VP. We skipped Livestock (O2 9) at gen 4 because O2 sat at 2%; O2 then went 2 -> 14 in gens 5-7 and the card would have run 2-3 gens. In 5P, O2 can jump fast once greeneries start; recheck the "parameter not moving" rule against the clock.
+- Unused: trade fleet all game (two fleets after Sky Docks; no colony track ever beat the 9 M€ fee with only 2-3 colonies in play), Underground Detonations never activated, Space Port Colony bought and never played (27 M€ for ~1 VP with 3 colonies in play).
+- Tooling: `waitturn` still returns at once during the draft; the pending-poll loop skipping "change your selection" worked. Autopilot rule for a card action with a follow-up (Floating Refinery) stops with FOLLOW-UP; answer `or 0` by hand.
